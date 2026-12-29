@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RepeatCheck — tutor feedback checklist</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div>
+        <p class="kicker">WEFARO prototype · two runs, second input messy</p>
+        <h1>RepeatCheck</h1>
+        <p class="lede">Paste recurring tutor comments. RepeatCheck builds a checklist and flags conflicts instead of picking a side.</p>
+      </div>
+      <button type="button" id="resetBtn" class="ghost">Clear run history</button>
+    </header>
+
+    <section class="samples">
+      <article class="panel">
+        <h2>Run 1 · clean sample</h2>
+        <pre id="sample1"></pre>
+        <button type="button" id="run1Btn">Run 1: clean sample</button>
+      </article>
+      <article class="panel messy">
+        <h2>Run 2 · messy sample</h2>
+        <pre id="sample2"></pre>
+        <button type="button" id="run2Btn">Run 2: messy sample</button>
+      </article>
+    </section>
+
+    <section class="panel">
+      <h2>Or paste your own feedback</h2>
+      <textarea id="custom" rows="6" placeholder="One comment per line works best."></textarea>
+      <button type="button" id="customBtn">Analyze pasted feedback</button>
+      <p id="msg" class="msg" role="status"></p>
+    </section>
+
+    <section id="results" class="results"></section>
+    <script src="app.js"></script>
+  </body>
+</html>
