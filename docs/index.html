@@ -4,39 +4,98 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>RepeatCheck — tutor feedback checklist</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b4f40'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='11' font-family='Georgia,serif' fill='white'%3ERC%3C/text%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,700&family=Source+Sans+3:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <header class="top">
-      <div>
-        <p class="kicker">WEFARO prototype · two runs, second input messy</p>
-        <h1>RepeatCheck</h1>
-        <p class="lede">Paste recurring tutor comments. RepeatCheck builds a checklist and flags conflicts instead of picking a side.</p>
-      </div>
-      <button type="button" id="resetBtn" class="ghost">Clear run history</button>
-    </header>
+    <div class="page">
+      <header class="top">
+        <div class="brand">
+          <span class="mark" aria-hidden="true">RC</span>
+          <div>
+            <p class="kicker">WEFARO prototype · two runs, second input messy</p>
+            <h1>RepeatCheck</h1>
+          </div>
+        </div>
+        <button type="button" id="resetBtn" class="ghost">Clear run history</button>
+      </header>
 
-    <section class="samples">
-      <article class="panel">
-        <h2>Run 1 · clean sample</h2>
-        <pre id="sample1"></pre>
-        <button type="button" id="run1Btn">Run 1: clean sample</button>
-      </article>
-      <article class="panel messy">
-        <h2>Run 2 · messy sample</h2>
-        <pre id="sample2"></pre>
-        <button type="button" id="run2Btn">Run 2: messy sample</button>
-      </article>
-    </section>
-
-    <section class="panel">
-      <h2>Or paste your own feedback</h2>
-      <textarea id="custom" rows="6" placeholder="One comment per line works best."></textarea>
-      <button type="button" id="customBtn">Analyze pasted feedback</button>
       <p id="msg" class="msg" role="status"></p>
-    </section>
 
-    <section id="results" class="results"></section>
+      <section class="hero">
+        <p class="lede">
+          Paste recurring tutor comments. RepeatCheck builds a checklist and flags conflicts instead of picking a side.
+        </p>
+        <ol class="steps">
+          <li>
+            <span class="step-num">1</span>
+            <div>
+              <strong>Load a sample</strong>
+              <p>Start with the clean notes, then try the messy second run.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">2</span>
+            <div>
+              <strong>Build the checklist</strong>
+              <p>Recurring comments group into revision rows you can act on.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">3</span>
+            <div>
+              <strong>Flag conflicts</strong>
+              <p>When notes disagree, RepeatCheck drafts a question for the tutor.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="samples">
+        <article class="panel sample-card">
+          <div class="card-head">
+            <span class="run-pill">Run 1</span>
+            <h2>Clean sample</h2>
+          </div>
+          <pre id="sample1"></pre>
+          <button type="button" id="run1Btn">Run 1: clean sample</button>
+        </article>
+        <article class="panel sample-card messy">
+          <div class="card-head">
+            <span class="run-pill messy-pill">Run 2</span>
+            <h2>Messy sample</h2>
+          </div>
+          <pre id="sample2"></pre>
+          <button type="button" id="run2Btn" class="btn-messy">Run 2: messy sample</button>
+        </article>
+      </section>
+
+      <section class="panel compose">
+        <div class="card-head">
+          <span class="run-pill custom-pill">Custom</span>
+          <h2>Or paste your own feedback</h2>
+        </div>
+        <label class="sr-only" for="custom">Tutor feedback</label>
+        <textarea id="custom" rows="6" placeholder="One comment per line works best."></textarea>
+        <div class="compose-actions">
+          <button type="button" id="customBtn">Analyze pasted feedback</button>
+        </div>
+      </section>
+
+      <section class="results-wrap">
+        <div class="results-head">
+          <h2>Run history</h2>
+          <p>Newest analysis first. Conflict rows stay on hold until the tutor clarifies.</p>
+        </div>
+        <div id="results" class="results"></div>
+      </section>
+    </div>
     <script src="./static-api.js"></script>
     <script src="app.js"></script>
   </body>

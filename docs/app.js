@@ -56,7 +56,7 @@ function renderRun(run) {
         </div>`
         )
         .join("")
-    : `<p>No conflicting comments in this run.</p>`;
+    : `<p class="conflict-empty">No conflicting comments in this run.</p>`;
 
   const checklist = result.checklist
     .map(
@@ -72,12 +72,19 @@ function renderRun(run) {
     .join("");
 
   return `
-    <article class="run">
-      <h2>${escapeHtml(run.label)}</h2>
-      <p class="msg">${result.commentCount} comments · ${result.recurringCount} recurring checklist rows · ${result.conflictCount} conflicts${run.messy ? " · messy input" : ""}</p>
-      <h3>Conflict flags</h3>
+    <article class="run${run.messy ? " messy-run" : ""}">
+      <div class="run-head">
+        <h2>${escapeHtml(run.label)}</h2>
+        <div class="stats">
+          <span class="stat">${result.commentCount} comments</span>
+          <span class="stat">${result.recurringCount} recurring checklist rows</span>
+          <span class="stat${result.conflictCount ? " flag" : ""}">${result.conflictCount} conflicts</span>
+          ${run.messy ? '<span class="stat flag">messy input</span>' : ""}
+        </div>
+      </div>
+      <h3 class="section-label">Conflict flags</h3>
       ${conflicts}
-      <h3>Checklist</h3>
+      <h3 class="section-label">Checklist</h3>
       <div class="checklist">${checklist}</div>
     </article>
   `;
