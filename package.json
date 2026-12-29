@@ -1,0 +1,17 @@
+{
+  "name": "repeatcheck",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Turns recurring tutor feedback into a checklist and flags conflicting comments.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "demo": "node scripts/run-demos.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "4.21.2"
+  }
+}
